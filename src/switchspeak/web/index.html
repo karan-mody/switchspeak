@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwitchSpeak: Hinglish code-switch detector</title>
+<style>
+  :root {
+    --bg: #fbfaf8; --fg: #1d1d1f; --muted: #6b6b70; --card: #ffffff; --line: #e6e3de;
+    --en: #2563eb; --en-bg: #e8effe; --hi: #c2410c; --hi-bg: #fdeee4;
+    --ne: #15803d; --ne-bg: #e5f5ea; --other: #8a8a90; --other-bg: #f1f1f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --fg: #ececef; --muted: #9a9aa2; --card: #1d1d21; --line: #2e2e34;
+      --en: #8ab4ff; --en-bg: #1c2a47; --hi: #ffa66b; --hi-bg: #45281a;
+      --ne: #7ddc9a; --ne-bg: #1a3a25; --other: #9a9aa2; --other-bg: #2a2a2f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  textarea { width: 100%; min-height: 96px; padding: 14px; font: inherit; color: inherit; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--en); outline-offset: 1px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 8px; }
+  button, select { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
+  button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .examples button { font-size: 13px; padding: 4px 10px; color: var(--muted); }
+  #status { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 16px; }
+  #output { font-size: 20px; line-height: 2.4; }
+  .tok { display: inline-block; padding: 0 6px; margin: 0 1px; border-radius: 6px; line-height: 1.6; position: relative; cursor: default; }
+  .tok sub { font-size: 10px; font-weight: 600; margin-left: 3px; letter-spacing: 0.04em; vertical-align: baseline; }
+  .EN { color: var(--en); background: var(--en-bg); }
+  .HI { color: var(--hi); background: var(--hi-bg); }
+  .NE { color: var(--ne); background: var(--ne-bg); }
+  .OTHER { color: var(--other); background: var(--other-bg); }
+  .tok.low { opacity: 0.6; border: 1px dashed currentColor; }
+  .switch { display: inline-block; width: 2px; height: 1.4em; background: var(--fg); opacity: 0.35; vertical-align: middle; margin: 0 2px; border-radius: 1px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .legend span.tok { font-size: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stat .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 13px; color: var(--muted); }
+  .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 14px; background: var(--other-bg); }
+  .bar div { height: 100%; }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+  a { color: var(--en); }
+</style>
+</head>
+<body>
+<main>
+  <h1>SwitchSpeak</h1>
+  <p class="sub">Type a Hindi-English (Hinglish) sentence. Each word is labelled English, Hindi, named entity or other, and the switch points between languages are marked.</p>
+
+  <textarea id="text" aria-label="Sentence to analyse">Yaar mujhe kal office jaana hai but I am so tired</textarea>
+  <div class="row">
+    <button class="primary" id="go">Analyse</button>
+    <label>Model
+      <select id="model">
+        <option value="default">Trained model (perceptron)</option>
+        <option value="baseline">Baseline (word lists + n-grams)</option>
+      </select>
+    </label>
+    <span id="status">Loading…</span>
+  </div>
+  <div class="examples" id="examples"></div>
+
+  <div class="card">
+    <div id="output" aria-live="polite"></div>
+    <div class="legend">
+      <span><span class="tok EN">EN</span> English</span>
+      <span><span class="tok HI">HI</span> Hindi</span>
+      <span><span class="tok NE">NE</span> Named entity</span>
+      <span><span class="tok OTHER">OTHER</span> Punctuation, numbers, emoji</span>
+      <span><span class="switch"></span> Switch point</span>
+      <span><span class="tok low">dashed</span> Low confidence</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar" title="Share of English vs Hindi words"></div>
+  </div>
+
+  <footer>
+    CMI: Code-Mixing Index (Das &amp; Gambäck, 2014), 0 = one language, 50 = even mix.
+    I-index: share of word boundaries that are switches.
+    Hover a word for its confidence.
+  </footer>
+</main>
+
+<script>
+const EXAMPLES = [
+  "Yaar mujhe kal office jaana hai but I am so tired",
+  "The main problem is ki koi sunta nahi",
+  "Kal Priya ke saath Delhi gaye the, it was amazing!! 😍",
+  "bro ye meeting cancel karo please, mujhse nahi hoga",
+  "मुझे यह movie बहुत पसंद आई",
+];
+const PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.js";
+let backend = null;  // async (text, model) => payload
+
+async function serverBackend() {
+  const r = await fetch("api/health", { cache: "no-store" });
+  if (!r.ok) throw new Error("no server");
+  return async (text, model) => {
+    const res = await fetch("api/tag", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, model }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    return data;
+  };
+}
+
+async function pyodideBackend() {
+  setStatus("Loading Python in your browser (first load takes a few seconds)…");
+  await new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = PYODIDE_URL; s.onload = ok; s.onerror = () => fail(new Error("could not load Pyodide"));
+    document.head.appendChild(s);
+  });
+  const py = await loadPyodide();
+  const zip = await (await fetch("switchspeak.zip")).arrayBuffer();
+  py.unpackArchive(zip, "zip", { extractDir: "/home/pyodide/lib" });
+  py.runPython("import sys; sys.path.insert(0, '/home/pyodide/lib')");
+  const fn = py.runPython("import json\nfrom switchspeak.web import tag_payload\n" +
+    "lambda text, model: json.dumps(tag_payload(text, model), ensure_ascii=False)");
+  return async (text, model) => JSON.parse(fn(text, model));
+}
+
+function setStatus(msg) { document.getElementById("status").textContent = msg; }
+
+function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function render(data) {
+  const switches = new Set(data.switch_points);
+  document.getElementById("output").innerHTML = data.tokens.map((t, i) =>
+    (switches.has(i) ? '<span class="switch" title="switch point"></span>' : "") +
+    `<span class="tok ${t.label}${t.confidence < 0.7 ? " low" : ""}" title="${t.label} · confidence ${(t.confidence * 100).toFixed(0)}% · ${esc(t.reason)}">` +
+    `${esc(t.text)}<sub>${t.label}</sub></span>`).join(" ");
+  const s = data.stats, en = s.language_counts.EN || 0, hi = s.language_counts.HI || 0, tot = en + hi || 1;
+  const stat = (v, k) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`;
+  document.getElementById("stats").innerHTML =
+    stat(s.switch_points, "switch points") + stat(s.cmi.toFixed(1), "CMI") +
+    stat(s.i_index.toFixed(2), "I-index") + stat(`${Math.round(100 * en / tot)}% / ${Math.round(100 * hi / tot)}%`, "English / Hindi words");
+  document.getElementById("bar").innerHTML =
+    `<div style="width:${100 * en / tot}%;background:var(--en)"></div><div style="width:${100 * hi / tot}%;background:var(--hi)"></div>`;
+}
+
+async function run() {
+  if (!backend) return;
+  const text = document.getElementById("text").value.trim();
+  if (!text) return;
+  try {
+    const t0 = performance.now();
+    const data = await backend(text, document.getElementById("model").value);
+    render(data);
+    setStatus(`${data.model} · ${Math.round(performance.now() - t0)} ms`);
+  } catch (e) { setStatus("Error: " + e.message); }
+}
+
+document.getElementById("examples").innerHTML = EXAMPLES.map(e => `<button>${esc(e)}</button>`).join("");
+document.getElementById("examples").addEventListener("click", ev => {
+  if (ev.target.tagName === "BUTTON") { document.getElementById("text").value = ev.target.textContent; run(); }
+});
+document.getElementById("go").addEventListener("click", run);
+document.getElementById("model").addEventListener("change", run);
+document.getElementById("text").addEventListener("keydown", ev => { if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) run(); });
+
+(async () => {
+  try { backend = await serverBackend(); }
+  catch { try { backend = await pyodideBackend(); } catch (e) { setStatus("Could not start: " + e.message); return; } }
+  setStatus("Ready");
+  run();
+})();
+</script>
+</body>
+</html>

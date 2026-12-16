@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "switchspeak"
+version = "0.1.0"
+description = "Word-level language identification for code-switched Hindi-English (Hinglish) text"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []  # the baseline is pure Python, no third-party packages
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.6"]
+langid = ["langid>=1.1.6", "numpy"]
+fasttext = ["fasttext>=0.9.3"]
+data = ["pyarrow>=14"]
+
+[project.scripts]
+switchspeak = "switchspeak.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"switchspeak.resources" = ["*.txt"]
+"switchspeak.models" = ["*.json.gz"]
+"switchspeak.web" = ["*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905", "E731"]  # zip() strictness is checked where it matters; small lambdas are fine
+
+[tool.ruff.lint.per-file-ignores]
+"src/switchspeak/tokenize.py" = ["E501"]  # one long, commented regex line

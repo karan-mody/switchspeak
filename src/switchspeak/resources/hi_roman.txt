@@ -1,0 +1,55 @@
+# Romanized Hindi lexicon (hand-curated seed list).
+# Romanized Hindi has no standard spelling, so common variants are listed
+# side by side (e.g. nahi / nahin / nai / nhi). Grouped by part of speech.
+# Lines starting with # are comments. Add words freely: one per line.
+
+# --- Pronouns ---
+main mai mein mujhe mujhko mera meri mere hum ham humein hume hamein humko hamara hamari hamare humara humari humare
+tu tum tumhe tumhein tujhe tera teri tere tumhara tumhari tumhare aap ap aapko apko aapka aapki aapke apka apki apke
+woh wo vo voh vah uss us use usse usko uska uski uske unka unki unke unko unhe unhein unhone usne
+yeh ye yah iss is ise isse isko iska iski iske inka inki inke inko inhe inhone isne
+kaun kon kis kisi kisko kiska kiski kiske koi kuch kuchh sab sabko sabhi apna apni apne khud
+
+# --- Postpositions / case markers ---
+ka ki ke ko se mein me mai par pe tak liye lie wala wali wale waala waali waale saath sath bina pehle pahle baad
+upar neeche niche andar bahar paas pas taraf jaisa jaisi jaise tarah
+
+# --- Copula / auxiliaries / light verbs ---
+hai hain hu hoon hun ho tha thi the thay hoga hogi honge hua hui hue hona hone hota hoti hote
+raha rahi rahe rha rhi rhe gaya gayi gaye gya gyi gye chuka chuki chuke sakta sakti sakte skta skti
+lagta lagti lagte laga lagi lage diya diye di liya liye li karna karo karta karti karte kiya kiye kar kr karke krke
+jaana jana jao jaata jata jaati jati jaate jate ja jaa aana ana aao aao aata ata aati ati aate ate aaya aya aayi ayi aaye aye
+dena dena do de deta deti dete dekh dekho dekha dekhi dekhna dekhte bol bolo bola boli bolna bolte
+sun suno suna suni sunna samajh samjha samjhi samjho samjhe chal chalo chala chali chalte baith baitho
+kha khao khana khaya khayi pi piyo peena padh padho padha padhai likh likho likha soch socho socha
+mil milo mila mili milte milna rakh rakho rakha le lo lena leta leti lete chahiye chahta chahti chahte
+pata pta maloom malum bata batao bataya batana pucho poocho pucha puchha
+
+# --- Negation / particles / discourse ---
+nahi nahin nai nhi na mat bhi hi toh to tho na naa haan han ha ji accha acha achha achchha theek thik theekh
+kya kyaa kyu kyun kyon kaise kaisa kaisi kab kahan kaha kidhar idhar udhar yahan yaha wahan waha jab tab
+agar magar lekin par aur or ya phir fir firse phirse bas sirf shayad zaroor zarur jaldi abhi abi kabhi kabi
+sach sachi sachme sachchi bilkul ekdum bohot bahut bahot bhot zyada jyada kam thoda thodi thode itna itni itne utna kitna kitni kitne
+waise vaise aise vaise matlab yaani arre arey are yaar yar bhai bhaiya behen didi abe oye chalo wah waah
+
+# --- Common nouns ---
+log logo logon ghar paani pani khana kaam kam din raat subah shaam sham kal aaj parso saal mahina hafta waqt samay
+dost dosti pyaar pyar dil zindagi duniya baat baatein baaten cheez cheezein jagah sheher shahar gaon desh
+paisa paise kitaab kitab ladka ladki ladke ladkiyan bachcha bacche baccha aadmi aurat maa papa mummy beta beti
+naam nam sawal jawab dimaag dimag aankh aankhen haath pair sir pet mann khushi gussa dukh sapna sapne
+gaana gana gaane filam picture yaad zaroorat zarurat mausam baarish dhoop sardi garmi
+
+# --- Adjectives ---
+accha acha achha bura buri bure bada badi bade chhota chota chhoti choti chhote chote naya nayi naye purana purani
+sundar khoobsurat mast badhiya badiya bekaar bekar ganda gandi saaf asaan aasan mushkil sahi galat pura poora puri
+khush udaas pagal bewakoof thaka thaki garam thanda thandi meetha teekha lamba lambi mota moti patla patli
+pehla pehli doosra dusra doosri dusri teesra aakhri sabse
+
+# --- Numbers ---
+ek do teen chaar char paanch panch chhe chheh saat aath nau das bees sau hazaar hazar lakh crore
+
+# --- Common verbs (stems and forms) ---
+khelna khel khelo khela jeet jeeta haar hara ruk ruko ruka rukna bhaag bhaago bhool bhool gaya bhoolna yaad
+sona so soya soyi uth utho utha utthna nahana kharid kharido kharida bech bhej bhejo bheja bhejna
+milna milenge chalenge karenge karunga karungi jaunga jaungi aaunga aaungi dunga dungi lunga lungi
+hoga hogi kahunga bolunga samjhenge dekhenge sochenge rehna reh rehta rehti rehte raho

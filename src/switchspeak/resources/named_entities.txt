@@ -1,0 +1,7 @@
+# Small gazetteer of named entities common in Hinglish text (lowercase).
+# The tagger also guesses NE for capitalized, out-of-vocabulary words mid-sentence.
+india bharat delhi dilli mumbai bombay bangalore bengaluru kolkata chennai hyderabad pune jaipur lucknow goa punjab kerala
+modi gandhi nehru rahul sachin virat kohli dhoni shahrukh srk salman amitabh bachchan deepika priyanka ranveer alia
+bollywood ipl netflix amazon flipkart zomato swiggy paytm whatsapp instagram youtube google facebook twitter uber ola
+diwali holi eid christmas navratri durga ganesh ram krishna shiva
+karan priya rohan neha arjun pooja raj simran amit anjali ravi riya aman sneha vikram kavya

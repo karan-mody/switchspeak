@@ -1,0 +1,557 @@
+{
+  "LinCE lid_hineng dev": {
+    "file": "data/lince/lid_hineng/dev.conll",
+    "sentences": 744,
+    "models": {
+      "baseline": {
+        "n_tokens": 15446,
+        "accuracy": 0.9135,
+        "macro_f1": 0.8253,
+        "weighted_f1": 0.9086,
+        "per_label": {
+          "EN": {
+            "precision": 0.9294,
+            "recall": 0.9605,
+            "f1": 0.9447,
+            "support": 8997
+          },
+          "HI": {
+            "precision": 0.879,
+            "recall": 0.8902,
+            "f1": 0.8846,
+            "support": 3306
+          },
+          "NE": {
+            "precision": 0.7098,
+            "recall": 0.4137,
+            "f1": 0.5227,
+            "support": 875
+          },
+          "OTHER": {
+            "precision": 0.9445,
+            "recall": 0.9537,
+            "f1": 0.9491,
+            "support": 2268
+          }
+        },
+        "confusion": {
+          "OTHER": {
+            "OTHER": 2163,
+            "EN": 58,
+            "HI": 43,
+            "NE": 4
+          },
+          "EN": {
+            "EN": 8642,
+            "HI": 215,
+            "NE": 57,
+            "OTHER": 83
+          },
+          "NE": {
+            "EN": 326,
+            "NE": 362,
+            "HI": 147,
+            "OTHER": 40
+          },
+          "HI": {
+            "NE": 87,
+            "HI": 2943,
+            "EN": 272,
+            "OTHER": 4
+          }
+        },
+        "tokens_per_second": 54334
+      },
+      "perceptron": {
+        "n_tokens": 15446,
+        "accuracy": 0.971,
+        "macro_f1": 0.9446,
+        "weighted_f1": 0.9709,
+        "per_label": {
+          "EN": {
+            "precision": 0.981,
+            "recall": 0.9861,
+            "f1": 0.9835,
+            "support": 8997
+          },
+          "HI": {
+            "precision": 0.9604,
+            "recall": 0.9607,
+            "f1": 0.9605,
+            "support": 3306
+          },
+          "NE": {
+            "precision": 0.8621,
+            "recall": 0.8434,
+            "f1": 0.8527,
+            "support": 875
+          },
+          "OTHER": {
+            "precision": 0.9879,
+            "recall": 0.9753,
+            "f1": 0.9816,
+            "support": 2268
+          }
+        },
+        "confusion": {
+          "OTHER": {
+            "OTHER": 2212,
+            "EN": 26,
+            "HI": 18,
+            "NE": 12
+          },
+          "EN": {
+            "EN": 8872,
+            "HI": 50,
+            "NE": 61,
+            "OTHER": 14
+          },
+          "NE": {
+            "NE": 738,
+            "EN": 70,
+            "HI": 63,
+            "OTHER": 4
+          },
+          "HI": {
+            "NE": 45,
+            "HI": 3176,
+            "EN": 76,
+            "OTHER": 9
+          }
+        },
+        "tokens_per_second": 20405
+      },
+      "perceptron, no context features": {
+        "n_tokens": 15446,
+        "accuracy": 0.9702,
+        "macro_f1": 0.9432,
+        "weighted_f1": 0.97,
+        "per_label": {
+          "EN": {
+            "precision": 0.9794,
+            "recall": 0.9863,
+            "f1": 0.9828,
+            "support": 8997
+          },
+          "HI": {
+            "precision": 0.9607,
+            "recall": 0.9604,
+            "f1": 0.9605,
+            "support": 3306
+          },
+          "NE": {
+            "precision": 0.8696,
+            "recall": 0.8309,
+            "f1": 0.8498,
+            "support": 875
+          },
+          "OTHER": {
+            "precision": 0.9848,
+            "recall": 0.9744,
+            "f1": 0.9796,
+            "support": 2268
+          }
+        },
+        "confusion": {
+          "OTHER": {
+            "OTHER": 2210,
+            "EN": 32,
+            "HI": 14,
+            "NE": 12
+          },
+          "EN": {
+            "EN": 8874,
+            "HI": 53,
+            "NE": 52,
+            "OTHER": 18
+          },
+          "NE": {
+            "NE": 727,
+            "EN": 78,
+            "HI": 63,
+            "OTHER": 7
+          },
+          "HI": {
+            "NE": 45,
+            "HI": 3175,
+            "EN": 77,
+            "OTHER": 9
+          }
+        },
+        "tokens_per_second": 24222
+      },
+      "perceptron, no word-list features": {
+        "n_tokens": 15446,
+        "accuracy": 0.9703,
+        "macro_f1": 0.9441,
+        "weighted_f1": 0.9701,
+        "per_label": {
+          "EN": {
+            "precision": 0.9792,
+            "recall": 0.9861,
+            "f1": 0.9827,
+            "support": 8997
+          },
+          "HI": {
+            "precision": 0.9591,
+            "recall": 0.9586,
+            "f1": 0.9589,
+            "support": 3306
+          },
+          "NE": {
+            "precision": 0.8702,
+            "recall": 0.8354,
+            "f1": 0.8525,
+            "support": 875
+          },
+          "OTHER": {
+            "precision": 0.988,
+            "recall": 0.9766,
+            "f1": 0.9823,
+            "support": 2268
+          }
+        },
+        "confusion": {
+          "OTHER": {
+            "OTHER": 2215,
+            "EN": 23,
+            "HI": 16,
+            "NE": 14
+          },
+          "EN": {
+            "EN": 8872,
+            "HI": 58,
+            "NE": 55,
+            "OTHER": 12
+          },
+          "NE": {
+            "NE": 731,
+            "EN": 78,
+            "HI": 61,
+            "OTHER": 5
+          },
+          "HI": {
+            "HI": 3169,
+            "NE": 40,
+            "EN": 87,
+            "OTHER": 10
+          }
+        },
+        "tokens_per_second": 30113
+      },
+      "langid (pretrained, en-hi)": {
+        "n_tokens": 15446,
+        "accuracy": 0.711,
+        "macro_f1": 0.5227,
+        "weighted_f1": 0.6252,
+        "per_label": {
+          "EN": {
+            "precision": 0.694,
+            "recall": 0.947,
+            "f1": 0.801,
+            "support": 8997
+          },
+          "HI": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3306
+          },
+          "NE": {
+            "precision": 0.3398,
+            "recall": 0.3417,
+            "f1": 0.3407,
+            "support": 875
+          },
+          "OTHER": {
+            "precision": 0.9445,
+            "recall": 0.9537,
+            "f1": 0.9491,
+            "support": 2268
+          }
+        },
+        "confusion": {
+          "OTHER": {
+            "OTHER": 2163,
+            "EN": 101,
+            "NE": 4
+          },
+          "EN": {
+            "EN": 8520,
+            "NE": 394,
+            "OTHER": 83
+          },
+          "NE": {
+            "EN": 536,
+            "NE": 299,
+            "OTHER": 40
+          },
+          "HI": {
+            "NE": 183,
+            "EN": 3119,
+            "OTHER": 4
+          }
+        },
+        "tokens_per_second": 33899
+      }
+    }
+  },
+  "hand-labelled sample": {
+    "file": "data/sample/hinglish_sample.tsv",
+    "sentences": 30,
+    "models": {
+      "baseline": {
+        "n_tokens": 245,
+        "accuracy": 0.9755,
+        "macro_f1": 0.986,
+        "weighted_f1": 0.9755,
+        "per_label": {
+          "EN": {
+            "precision": 0.9592,
+            "recall": 0.9792,
+            "f1": 0.9691,
+            "support": 96
+          },
+          "HI": {
+            "precision": 0.9831,
+            "recall": 0.9667,
+            "f1": 0.9748,
+            "support": 120
+          },
+          "NE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "OTHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 22
+          }
+        },
+        "confusion": {
+          "HI": {
+            "HI": 116,
+            "EN": 4
+          },
+          "EN": {
+            "EN": 94,
+            "HI": 2
+          },
+          "NE": {
+            "NE": 7
+          },
+          "OTHER": {
+            "OTHER": 22
+          }
+        },
+        "tokens_per_second": 44225
+      },
+      "perceptron": {
+        "n_tokens": 245,
+        "accuracy": 0.9878,
+        "macro_f1": 0.9596,
+        "weighted_f1": 0.9878,
+        "per_label": {
+          "EN": {
+            "precision": 0.9896,
+            "recall": 0.9896,
+            "f1": 0.9896,
+            "support": 96
+          },
+          "HI": {
+            "precision": 0.9917,
+            "recall": 0.9917,
+            "f1": 0.9917,
+            "support": 120
+          },
+          "NE": {
+            "precision": 0.8571,
+            "recall": 0.8571,
+            "f1": 0.8571,
+            "support": 7
+          },
+          "OTHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 22
+          }
+        },
+        "confusion": {
+          "HI": {
+            "HI": 119,
+            "EN": 1
+          },
+          "EN": {
+            "EN": 95,
+            "NE": 1
+          },
+          "NE": {
+            "NE": 6,
+            "HI": 1
+          },
+          "OTHER": {
+            "OTHER": 22
+          }
+        },
+        "tokens_per_second": 20102
+      },
+      "perceptron, no context features": {
+        "n_tokens": 245,
+        "accuracy": 0.9878,
+        "macro_f1": 0.9773,
+        "weighted_f1": 0.9879,
+        "per_label": {
+          "EN": {
+            "precision": 0.9895,
+            "recall": 0.9792,
+            "f1": 0.9843,
+            "support": 96
+          },
+          "HI": {
+            "precision": 0.9917,
+            "recall": 0.9917,
+            "f1": 0.9917,
+            "support": 120
+          },
+          "NE": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333,
+            "support": 7
+          },
+          "OTHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 22
+          }
+        },
+        "confusion": {
+          "HI": {
+            "HI": 119,
+            "EN": 1
+          },
+          "EN": {
+            "EN": 94,
+            "HI": 1,
+            "NE": 1
+          },
+          "NE": {
+            "NE": 7
+          },
+          "OTHER": {
+            "OTHER": 22
+          }
+        },
+        "tokens_per_second": 24958
+      },
+      "perceptron, no word-list features": {
+        "n_tokens": 245,
+        "accuracy": 0.9633,
+        "macro_f1": 0.9121,
+        "weighted_f1": 0.9632,
+        "per_label": {
+          "EN": {
+            "precision": 0.9684,
+            "recall": 0.9583,
+            "f1": 0.9634,
+            "support": 96
+          },
+          "HI": {
+            "precision": 0.9669,
+            "recall": 0.975,
+            "f1": 0.971,
+            "support": 120
+          },
+          "NE": {
+            "precision": 0.7143,
+            "recall": 0.7143,
+            "f1": 0.7143,
+            "support": 7
+          },
+          "OTHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 22
+          }
+        },
+        "confusion": {
+          "HI": {
+            "HI": 117,
+            "EN": 2,
+            "NE": 1
+          },
+          "EN": {
+            "EN": 92,
+            "HI": 3,
+            "NE": 1
+          },
+          "NE": {
+            "NE": 5,
+            "EN": 1,
+            "HI": 1
+          },
+          "OTHER": {
+            "OTHER": 22
+          }
+        },
+        "tokens_per_second": 24894
+      },
+      "langid (pretrained, en-hi)": {
+        "n_tokens": 245,
+        "accuracy": 0.5224,
+        "macro_f1": 0.639,
+        "weighted_f1": 0.396,
+        "per_label": {
+          "EN": {
+            "precision": 0.4502,
+            "recall": 0.9896,
+            "f1": 0.6189,
+            "support": 96
+          },
+          "HI": {
+            "precision": 1.0,
+            "recall": 0.0417,
+            "f1": 0.08,
+            "support": 120
+          },
+          "NE": {
+            "precision": 0.8571,
+            "recall": 0.8571,
+            "f1": 0.8571,
+            "support": 7
+          },
+          "OTHER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 22
+          }
+        },
+        "confusion": {
+          "HI": {
+            "EN": 115,
+            "HI": 5
+          },
+          "EN": {
+            "EN": 95,
+            "NE": 1
+          },
+          "NE": {
+            "NE": 6,
+            "EN": 1
+          },
+          "OTHER": {
+            "OTHER": 22
+          }
+        },
+        "tokens_per_second": 27785
+      }
+    }
+  }
+}
