@@ -86,7 +86,7 @@ Adding a backend is one class with a `probs()` method.
 ## Quick start
 
 ```bash
-git clone <this repo> && cd switchspeak
+git clone https://github.com/karan-mody/switchspeak.git && cd switchspeak
 pip install -e ".[dev]"
 
 switchspeak tag --stats "Yaar mujhe kal office jaana hai but I am so tired"
@@ -117,8 +117,9 @@ compute_stats(switchspeak.tag("mujhe nahi pata what to do")).cmi
 ## Web demo
 
 `switchspeak serve` runs a small standard-library web server. The same page also runs **with no server**:
-the GitHub Pages workflow (`.github/workflows/pages.yml`) publishes it, and it loads Python into the browser
-with Pyodide and runs SwitchSpeak there. To turn it on: repository Settings → Pages → Source: GitHub Actions.
+the optional GitHub Pages workflow (`.github/workflows/pages.yml`, run manually) publishes it, and it loads Python
+into the browser with Pyodide and runs SwitchSpeak there. To use it: Settings → Pages → Source: GitHub Actions,
+then run the workflow from the Actions tab.
 
 ## Reproducing the results
 

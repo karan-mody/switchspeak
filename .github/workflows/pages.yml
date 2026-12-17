@@ -1,11 +1,10 @@
 # Publishes the web demo to GitHub Pages. It runs fully in the browser via
-# Pyodide, so no server is needed. Enable it under Settings > Pages >
-# Source: GitHub Actions.
+# Pyodide, so no server is needed. Off by default: to use it, enable
+# Settings > Pages > Source: GitHub Actions, then run this workflow from the
+# Actions tab (or add a `push` trigger).
 name: Deploy demo
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
